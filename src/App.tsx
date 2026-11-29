@@ -10,6 +10,8 @@ import ProductSelected from "./pages/ProductSelected";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import Signup from "./pages/Signup";
+import Addresses from "./pages/Addresses";
+import Orders from "./pages/Orders";
 
 const client = new QueryClient({
   defaultOptions: {
@@ -39,6 +41,14 @@ const router = createBrowserRouter([
       {
         path: "/deals",
         Component: Deals,
+      },
+      {
+        path: "/addresses",
+        Component: Addresses,
+      },
+      {
+        path: "/orders",
+        Component: Orders,
       },
     ],
   },

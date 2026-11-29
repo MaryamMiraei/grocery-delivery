@@ -9,7 +9,7 @@ const Deals = () => {
   });
 
   return (
-    <div className="  pt-[64px]">
+    <div>
       <div className="text-center m-auto bg-linear-to-r from-app-orange to-app-orange-dark text-white py-10">
         <div className="flex items-center justify-center  gap-2 mb-3">
           <svg

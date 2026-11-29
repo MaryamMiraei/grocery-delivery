@@ -3,7 +3,7 @@ import { Boxes, LogOut, MapPin, Package, PercentIcon } from "lucide-react";
 export const menuItems = [
   {
     label: "My Orders",
-    path: "/",
+    path: "/orders",
     icon: Package,
     type: "link",
   },

@@ -55,7 +55,7 @@ const Products = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] p-8 pt-20">
+    <div className="min-h-screen bg-[#FDFBF7] p-8">
       <div className="flex items-center gap-2 text-xs text-gray-500 mb-6">
         <Link to={"/"}>
           <Home className="w-3.5 h-3.5" />

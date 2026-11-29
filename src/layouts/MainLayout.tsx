@@ -6,7 +6,9 @@ const MainLayout = () => {
   return (
     <div className="flex flex-col min-h-screen justify-between">
       <Header />
-      <Outlet />
+      <div className="pt-20 max-w-7xl px-4 sm:px-6 lg:px-8 ">
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );

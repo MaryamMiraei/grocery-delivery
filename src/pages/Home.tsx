@@ -8,7 +8,7 @@ import PopularProducts from '../components/home/PopularProducts';
 const Home = () => {
   return (
     <section className="bg-app-cream">
-      <section className=" mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 pt-[64px]">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Introduction />
         <BrowseCategories />
         <PopularProducts />

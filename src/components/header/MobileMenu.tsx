@@ -61,16 +61,7 @@ const MobileMenu = ({
           </div>
         )}
 
-        <div className="mt-2 border-t border-gray-100 pt-2">
-          <Link
-            to="/cart"
-            onClick={onClose}
-            className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50"
-          >
-            <ShoppingCart size={18} />
-            <span>Shopping Cart</span>
-          </Link>
-        </div>
+       
       </div>
     </>
   );
