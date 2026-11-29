@@ -3,7 +3,7 @@ import { ChevronRight, Home, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { getRelativeProduct } from "../api/request";
-import { category } from "../api/category";
+import { category } from "../data/category";
 import ProductCard from "../components/common/ProductCard";
 
 const Products = () => {
@@ -21,8 +21,7 @@ const Products = () => {
     page: "1",
   });
 
-
-  console.log(apiArgumendt)
+  console.log(apiArgumendt);
 
   const {
     data: products = [],
@@ -34,9 +33,8 @@ const Products = () => {
     queryFn: () => getRelativeProduct(apiArgumendt),
   });
 
-
   const handleApplyFilters = () => {
-      setAppliedCategory(selectedCategory);
+    setAppliedCategory(selectedCategory);
 
     const newFilters: IProductFilters = {
       category: selectedCategory.link,
@@ -63,9 +61,7 @@ const Products = () => {
           <Home className="w-3.5 h-3.5" />
         </Link>
         <ChevronRight className="w-3 h-3 text-gray-400" />
-        <span className="font-bold text-gray-800">
-          {appliedCategory.title}
-        </span>
+        <span className="font-bold text-gray-800">{appliedCategory.title}</span>
       </div>
 
       <div className="grid grid-cols-[1fr_3fr] lg:grid-cols-4 gap-5 ]">

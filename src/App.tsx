@@ -7,9 +7,10 @@ import Deals from "./pages/Deals";
 import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/Login";
 import ProductSelected from "./pages/ProductSelected";
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import Signup from "./pages/Signup";
+
 const client = new QueryClient({
   defaultOptions: {
     queries: {
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "/login",
         Component: Login,
+      },
+      {
+        path: "/signup",
+        Component: Signup,
       },
     ],
   },

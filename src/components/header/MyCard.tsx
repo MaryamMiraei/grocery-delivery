@@ -3,9 +3,8 @@ interface IProps {
   onClose: () => void;
 }
 const MyCard = ({ onClose }: IProps) => {
-  const { items, removeItem, getTotalPrice, clearCart, updateQuantity } =
+  const { items, removeItem, updateQuantity } =
     useMyCardStore();
-  const totalPrice = getTotalPrice();
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,

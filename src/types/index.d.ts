@@ -32,3 +32,9 @@ interface IProductFilters {
   page?: string;
   limit?: string;
 }
+
+interface ISignupData {
+  name: string;
+  email: string;
+  password: string;
+}

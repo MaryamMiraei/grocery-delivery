@@ -3,7 +3,7 @@ import { getDealsProduct } from "../api/request";
 import ProductCard from "../components/common/ProductCard";
 
 const Deals = () => {
-  const { data:products } = useQuery({
+  const { data: products } = useQuery({
     queryKey: ["Deals"],
     queryFn: getDealsProduct,
   });

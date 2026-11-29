@@ -1,14 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { data, Link } from "react-router";
+import { Link } from "react-router";
 import { getProducts } from "../../api/request";
 import ProductCard from "../common/ProductCard";
 
 const PopularProducts = () => {
-  const {
-    data: products,
-    isPending,
-    error,
-  } = useQuery({
+  const { data: products } = useQuery({
     queryKey: ["getProduct"],
     queryFn: getProducts,
   });
@@ -26,8 +22,8 @@ const PopularProducts = () => {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-        {products?.slice(0,10).map((product) => (
-          <ProductCard key={product.id} product={product}/>
+        {products?.slice(0, 10).map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>

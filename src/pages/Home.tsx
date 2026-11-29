@@ -1,4 +1,3 @@
-import React from 'react'
 import Introduction from '../components/home/Introduction'
 import Subscription from '../components/home/Subscription';
 import AppSection from '../components/home/AppSection';

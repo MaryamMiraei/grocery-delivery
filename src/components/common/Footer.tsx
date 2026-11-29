@@ -1,10 +1,8 @@
 import { faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { faFacebook } from "@fortawesome/free-brands-svg-icons/faFacebook";
-import { faTwitter } from "@fortawesome/free-brands-svg-icons/faTwitter";
-import { faLocationPin, faLocationPinLock, faMapLocation } from "@fortawesome/free-solid-svg-icons";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Bike, Locate, LocationEditIcon, Mail, MapIcon, PhoneCall } from "lucide-react";
-import React from "react";
+import { Bike, LocationEditIcon, Mail, PhoneCall } from "lucide-react";
 import { Link } from "react-router";
 
 const Footer = () => {

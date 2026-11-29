@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { category } from "../../api/category";
+import { category } from "../../data/category";
 
 const BrowseCategories = () => {
   // const scrollRef = useRef(null);
@@ -43,7 +43,7 @@ const BrowseCategories = () => {
         // onPointerUp={handlePointerUp}
         // onPointerCancel={handlePointerUp}
       >
-        {category.slice(1,10).map((item) => (
+        {category.slice(1, 10).map((item) => (
           <Link
             key={item.id}
             to={`/products${item.link}`}

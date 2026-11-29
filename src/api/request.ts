@@ -11,7 +11,9 @@ export const getProduct = async (id: string): Promise<IProduct> => {
 };
 
 
-export const getRelativeProduct = async (filters: IProductFilters) => {
+export const getRelativeProduct = async (
+  filters: IProductFilters,
+): Promise<IProduct[]> => {
   const cleanFilters = Object.fromEntries(
     Object.entries(filters).filter(
       ([_, value]) => value !== "" && value !== undefined && value !== null,
