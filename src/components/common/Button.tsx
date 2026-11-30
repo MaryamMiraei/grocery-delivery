@@ -17,8 +17,7 @@ const Button = ({
 }: ButtonProps) => {
   const variants = {
     primary: "text-white bg-app-green hover:bg-app-green-light",
-    secondary:
-      "bg-app-cream text-app-text hover:bg-app-cream-dark border border-slate-400",
+    secondary: "bg-app-cream text-app-text-light hover:bg-app-cream-dark",
     danger: "bg-red-600 text-white hover:bg-red-700",
   };
 
@@ -26,7 +25,7 @@ const Button = ({
     <button
       type={type}
       className={`
-        disabled:cursor-not-allowed disabled:opacity-50 rounded-sm text-sm tracking-tight px-3 py-2 font-medium drop-shadow-xl cursor-pointer flex items-center gap-2 w-full sm:w-auto justify-center
+        disabled:cursor-not-allowed disabled:opacity-50 rounded-sm text-sm tracking-tight px-3 py-2 font-medium  cursor-pointer flex items-center gap-2 w-full sm:w-auto justify-center
         ${variants[variant]}
         ${fullWidth ? "w-full" : ""}
         ${className}

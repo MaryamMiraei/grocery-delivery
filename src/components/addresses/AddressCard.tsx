@@ -1,5 +1,6 @@
 import { MapPin, Pencil, Trash2 } from "lucide-react";
 import type { IAddress } from "../../types/address";
+import FormArea from "../common/FormArea";
 
 interface IAddressCardProps {
   address: IAddress;
@@ -9,7 +10,7 @@ interface IAddressCardProps {
 
 const AddressCard = ({ address, onEdit, onDelete }: IAddressCardProps) => {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm">
+    <FormArea className="flex items-center justify-between gap-4 ">
       {/* Address Information */}
       <div className="flex min-w-0 items-start gap-4">
         {/* Location Icon */}
@@ -62,7 +63,7 @@ const AddressCard = ({ address, onEdit, onDelete }: IAddressCardProps) => {
           </button>
         )}
       </div>
-    </div>
+    </FormArea>
   );
 };
 

@@ -55,7 +55,7 @@ const Header = () => {
         </div>
       </div>
 
-      {isCartOpen && <MyCard onClose={() => setIsCartOpen(false)} />}
+       <MyCard onClose={() => setIsCartOpen(false)} isOpen={isCartOpen}/>
     </header>
   );
 };

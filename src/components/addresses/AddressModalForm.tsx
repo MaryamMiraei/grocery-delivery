@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -6,12 +6,14 @@ import Button from "../common/Button";
 import Input from "../common/Input";
 import Modal from "../common/Modal";
 
-import type { IAddressPayload } from "../../types/address";
-import { createAddress } from "../../api/addressApi";
+import type { IAddress, IAddressPayload } from "../../types/address";
+import { createAddress, updateAddress } from "../../api/addressApi";
 import AddressMap from "./AddressMap";
+import { toast } from "react-toastify";
 
 interface IAddressModalFormProps {
-  close: () => void;
+  address?: IAddress | null;
+  onClose: () => void;
 }
 
 type AddressFormValues = Omit<IAddressPayload, "lat" | "lng">;
@@ -45,55 +47,97 @@ const getCurrentLocation = (): Promise<{
   });
 };
 
-
-const AddressModalForm = ({ close }: IAddressModalFormProps) => {
+const AddressModalForm = ({ onClose, address }: IAddressModalFormProps) => {
   const queryClient = useQueryClient();
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: (formData: IAddressPayload) =>
+      address ? updateAddress(address.id, formData) : createAddress(formData),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["addresses"],
+      });
+
+      if (address) {
+        toast.success("Address updated successfully!");
+      } else {
+        toast.success("Address added successfully!");
+      }
+
+      onClose();
+    },
+
+    onError: () => {
+      toast.error("Failed to save address!");
+    },
+  });
+
   const [locationError, setLocationError] = useState("");
   const [selectedLocation, setSelectedLocation] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
 
-const handleGetCurrentLocation = () => {
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
+  useEffect(() => {
+    if (address) {
       setSelectedLocation({
-        lat: position.coords.latitude,
-        lng: position.coords.longitude,
+        lat: address.lat,
+        lng: address.lng,
       });
-    },
-    () => {
-      setLocationError("Unable to access your location.");
-    },
-    {
-      enableHighAccuracy: true,
-    },
-  );
-};
+    } else {
+      setSelectedLocation(null);
+    }
+  }, [address]);
 
-
+  const handleGetCurrentLocation = () => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setSelectedLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      () => {
+        setLocationError("Unable to access your location.");
+      },
+      {
+        enableHighAccuracy: true,
+      },
+    );
+  };
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm<AddressFormValues>({
-    defaultValues: {
-      label: "home",
-      isDefault: false,
-    },
-  });
+  } = useForm<IAddressPayload>();
 
-  const { mutateAsync, isPending } = useMutation({
-    mutationFn: createAddress,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["addresses"],
+  useEffect(() => {
+    if (address) {
+      reset({
+        address: address.address,
+        city: address.city,
+        state: address.state,
+        zip: address.zip,
+        label: address.label,
+        isDefault: address.isDefault,
+        lat: address.lat,
+        lng: address.lng,
       });
-
-      close();
-    },
-  });
+    } else {
+      reset({
+        address: "",
+        city: "",
+        state: "",
+        zip: "",
+        label: "",
+        isDefault: false,
+        lat: 0,
+        lng: 0,
+      });
+    }
+  }, [address, reset]);
 
   const onSubmit = async (formData: AddressFormValues) => {
     if (!selectedLocation) {
@@ -116,8 +160,8 @@ const handleGetCurrentLocation = () => {
 
   return (
     <Modal
-      close={close}
-      title="Add New Address"
+      close={onClose}
+      title={address ? "Edit Address" : "Add New Address"}
       description=""
       maxWeight="max-w-lg"
     >
@@ -191,7 +235,7 @@ const handleGetCurrentLocation = () => {
         )}
 
         <Button type="submit" fullWidth disabled={isPending}>
-          {isPending ? "Saving..." : "Save Address"}
+          {isPending ? "Saving..." : address ? "Update Address" : "Add Address"}
         </Button>
       </form>
     </Modal>

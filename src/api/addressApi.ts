@@ -22,7 +22,7 @@ export const updateAddress = async (
   id: string,
   addressData: Partial<IAddressPayload>,
 ): Promise<IAddress> => {
-  const { data } = await api.patch<IAddress>(`/addresses/${id}`, addressData);
+  const { data } = await api.put<IAddress>(`/addresses/${id}`, addressData);
 
   return data;
 };

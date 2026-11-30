@@ -12,6 +12,9 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import Signup from "./pages/Signup";
 import Addresses from "./pages/Addresses";
 import Orders from "./pages/Orders";
+import { ToastContainer } from "react-toastify";
+import Checkout from "./pages/Checkout";
+
 
 const client = new QueryClient({
   defaultOptions: {
@@ -50,6 +53,10 @@ const router = createBrowserRouter([
         path: "/orders",
         Component: Orders,
       },
+      {
+        path: "/checkout",
+        Component: Checkout,
+      },
     ],
   },
   {
@@ -73,6 +80,7 @@ const App = () => {
       <QueryClientProvider client={client}>
         <ReactQueryDevtools initialIsOpen={false} />
         <RouterProvider router={router} />
+        <ToastContainer position="top-right" autoClose={3000} theme="colored" />
       </QueryClientProvider>
     </>
   );

@@ -1,24 +1,48 @@
+import { Link } from "react-router";
 import { useMyCardStore } from "../../store/myCardStore";
+import { useEffect, useState } from "react";
 interface IProps {
+  isOpen: boolean;
   onClose: () => void;
 }
-const MyCard = ({ onClose }: IProps) => {
-  const { items, removeItem, updateQuantity } =
-    useMyCardStore();
+const MyCard = ({ onClose, isOpen }: IProps) => {
+  const { items, removeItem, updateQuantity } = useMyCardStore();
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
   const total = subtotal;
 
+  const [isMounted, setIsMounted] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (isOpen) {
+      setIsMounted(true);
+
+      timer = setTimeout(() => {
+        setIsVisible(true);
+      }, 20);
+    } else {
+      setIsVisible(false);
+
+      timer = setTimeout(() => {
+        setIsMounted(false);
+      }, 250);
+    }
+
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+
+  if (!isMounted) return null;
   return (
     <div className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
       <aside
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-all
-    duration-300
-    ease-out"
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transform transition-transform duration-500 ease-in-out ${isVisible ? "translate-x-0" : "translate-x-full"}`}
       >
         <header className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
           <div className="flex items-center gap-2.5">
@@ -141,14 +165,12 @@ const MyCard = ({ onClose }: IProps) => {
               ${total.toFixed(2)}
             </span>
           </div>
-
-          <button
-            // onClick={onCheckout}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF7A00] py-3.5 text-base font-bold text-white transition hover:bg-[#E56E00]"
-          >
-            Proceed to Checkout
-            <span aria-hidden="true">→</span>
-          </button>
+          <Link to={"/checkout"} onClick={onClose}>
+            <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF7A00] py-3.5 text-base font-bold text-white transition hover:bg-[#E56E00]">
+              Proceed to Checkout
+              <span aria-hidden="true">→</span>
+            </button>
+          </Link>
         </footer>
       </aside>
     </div>
