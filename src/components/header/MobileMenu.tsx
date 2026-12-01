@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ShoppingCart, User, LogIn } from "lucide-react";
+import {  User, LogIn } from "lucide-react";
 
 import { useAuthStore } from "../../store/authStore";
 import UserMenu from "./UserMenu";

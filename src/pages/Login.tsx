@@ -19,8 +19,8 @@ const Login = () => {
     formState: { errors, isSubmitting },
   } = useForm<ILoginData>({
     defaultValues: {
-      email: "",
-      password: "",
+      email: "maryam@gmail.com",
+      password: "11111111",
     },
   });
 

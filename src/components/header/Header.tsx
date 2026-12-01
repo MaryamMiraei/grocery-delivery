@@ -10,6 +10,7 @@ import MobileMenu from "./MobileMenu";
 import MobileMenuToggle from "./MobileMenuToggle";
 import MyCard from "./MyCard";
 import { useAuthStore } from "../../store/authStore";
+import { useNavigate } from "react-router";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,7 +19,12 @@ const Header = () => {
   const items = useMyCardStore((state) => state.items);
 
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const navigate = useNavigate();
   const logout = useAuthStore((state) => state.logout);
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   const totalItemBuy = items.reduce((total, item) => total + item.quantity, 0);
 
@@ -50,7 +56,7 @@ const Header = () => {
             isOpen={isMenuOpen}
             isAuthenticated={isAuthenticated}
             onClose={closeMenu}
-            onLogout={logout}
+            onLogout={handleLogout}
           />
         </div>
       </div>

@@ -16,6 +16,7 @@ import { ToastContainer } from "react-toastify";
 import Checkout from "./pages/Checkout";
 import OrdersNumber from "./pages/OrderDetails";
 import OrderDetails from "./pages/OrderDetails";
+import SearchResults from "./pages/SearchResults";
 
 
 const client = new QueryClient({
@@ -62,6 +63,10 @@ const router = createBrowserRouter([
       {
         path: "/checkout",
         Component: Checkout,
+      },
+      {
+        path: "/search",
+        Component: SearchResults,
       },
     ],
   },

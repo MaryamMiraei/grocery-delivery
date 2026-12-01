@@ -26,9 +26,10 @@ interface ICartItem {
 }
 
 interface IProductFilters {
+  search?: string;
   category?: string;
   maxPrice?: string;
-  minPrice?:string;
+  minPrice?: string;
   page?: string;
   limit?: string;
 }
