@@ -1,7 +1,8 @@
+import MyOrders from "../components/myOrders/MyOrders"
 
 const Orders = () => {
   return (
-    <div>Orders</div>
+    <div><MyOrders/></div>
   )
 }
 
