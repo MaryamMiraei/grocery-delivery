@@ -20,7 +20,7 @@ const OrderSummary = () => {
   const formatPrice = (price: number) => `$${price.toFixed(2)}`;
 
   return (
-    <FormArea>
+    <FormArea className="mt-0 md:mt-14">
       <h3 className="mb-5 font-semibold text-gray-900">Order Summary</h3>
 
       <div className="space-y-3 text-sm">
