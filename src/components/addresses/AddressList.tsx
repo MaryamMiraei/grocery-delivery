@@ -5,7 +5,6 @@ import AddressEmpty from "./AddressEmpty";
 import type { IAddress } from "../../types/address";
 import { toast } from "react-toastify";
 import { useState } from "react";
-import Modal from "../common/Modal";
 import DeleteAddressModal from "./DeleteAddressModal";
 
 interface IAddressesListProps {

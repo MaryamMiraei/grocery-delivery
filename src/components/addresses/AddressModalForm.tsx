@@ -18,34 +18,7 @@ interface IAddressModalFormProps {
 
 type AddressFormValues = Omit<IAddressPayload, "lat" | "lng">;
 
-const getCurrentLocation = (): Promise<{
-  lat: number;
-  lng: number;
-}> => {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolocation is not supported by your browser."));
-      return;
-    }
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        resolve({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        });
-      },
-      () => {
-        reject(new Error("Please allow location access to save your address."));
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 0,
-      },
-    );
-  });
-};
 
 const AddressModalForm = ({ onClose, address }: IAddressModalFormProps) => {
   const queryClient = useQueryClient();

@@ -14,7 +14,6 @@ import Addresses from "./pages/Addresses";
 import Orders from "./pages/Orders";
 import { ToastContainer } from "react-toastify";
 import Checkout from "./pages/Checkout";
-import OrdersNumber from "./pages/OrderDetails";
 import OrderDetails from "./pages/OrderDetails";
 import SearchResults from "./pages/SearchResults";
 

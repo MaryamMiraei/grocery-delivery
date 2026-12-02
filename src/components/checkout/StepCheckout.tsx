@@ -42,7 +42,6 @@ const StepCheckout = () => {
 
   // Cart Store
   const items = useMyCardStore((state) => state.items);
-  const getTotalPrice = useMyCardStore((state) => state.getTotalPrice);
   const clearCart = useMyCardStore((state) => state.clearCart);
 
   // Checkout Steps
